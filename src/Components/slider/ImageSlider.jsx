@@ -1,8 +1,9 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Mousewheel, FreeMode } from "swiper/modules";
+import { Mousewheel, FreeMode, EffectCoverflow } from "swiper/modules";
 
 import "swiper/css";
+import "swiper/css/effect-coverflow";
 import "./ImageSlider.css";
 
 function ImageSlider({ images = [] }) {
@@ -12,18 +13,31 @@ function ImageSlider({ images = [] }) {
             <h2 className="slider-title">Beautiful nature</h2>
 
             <Swiper
-                className="mySwiper"
-                modules={[Mousewheel, FreeMode]}
-                slidesPerView={3}
-                spaceBetween={20}
+                modules={[Mousewheel, FreeMode, EffectCoverflow]}
+                effect="coverflow"
+                centeredSlides={true}
+                slidesPerView={4}
+                spaceBetween={0}
+                loop={images.length >= 5}
+                grabCursor={true}
                 mousewheel={{
                     forceToAxis: true,
                 }}
-                freeMode={true}
-                grabCursor={true}
+                freeMode={false}
+                coverflowEffect={{
+                    rotate: 0,
+                    stretch: 0,
+                    depth: 100,
+                    modifier: 1,
+                    slideShadows: false,
+                }}
+                className="mySwiper"
             >
                 {images.map((image) => (
-                    <SwiperSlide key={image.id}>
+                    <SwiperSlide
+                        key={image.id}
+                        className="image-slide"
+                    >
                         <img
                             src={image.webformatURL}
                             alt={image.tags}

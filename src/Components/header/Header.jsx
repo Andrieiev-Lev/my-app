@@ -8,20 +8,20 @@ function Header() {
 
 
     const inputText = useRef()
-async function getWeather() {
+async function getWeather(event) {
+        event.preventDefault();
  try {
-            console.log(inputText)
+            console.log(inputText.current.value)
         const response = await axios.get("/weather", {
             params: {
-                q: `${inputText}`,
-                appid: "/weather?q=The%20Hague&appid=f48ebf03930a412b390e24ed4d69d4b9&units=metric&lang=ru",
+                q: `${inputText.current.value}`,
+                appid: "f48ebf03930a412b390e24ed4d69d4b9",
                 units: "metric",
-                lang: "ru"
+                lang: "en"
             }
         });
 
-
-        console.log(response.data);
+        console.log(response);
     } catch (error) {
         console.log(error.response?.data || error.message);
     }

@@ -1,32 +1,46 @@
+
 import { useEffect, useState } from "react";
 import ImageSlider from "./ImageSlider";
-import "./Slider.css"
 import axios from "axios";
-axios.defaults.baseURL = " https://pixabay.com/api";
+
 function Slider() {
-    const [api, setApi] = useState([])
+    const [api, setApi] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const getAPi = async () => {
+        const getApi = async () => {
             try {
-                const response = await axios.get("/?key=54652655-f0ef07fbcfc78ea73d9118d92");
-                // console.log(response)
+                const response = await axios.get(
+                    "https://pixabay.com/api/",
+                    {
+                        params: {
+                            key: "54652655-f0ef07fbcfc78ea73d9118d92",
+                            q: "nature",
+                            image_type: "photo",
+                            per_page: 30
+                        }
+                    }
+                );
+
                 setApi(response.data.hits);
+
             } catch (error) {
-                console.error('помилка', error)
+                console.error("Ошибка API:", error);
+            } finally {
+                setLoading(false);
             }
-        }
-        getAPi()
-    }, [])
+        };
 
+        getApi();
+    }, []);
 
+    if (loading) return <h2>Loading images...</h2>;
 
     return (
-        <div  >
+        <div>
             <ImageSlider images={api} />
-            {/* <ArticleList myApi={api} /> */}
         </div>
     );
 }
 
-export default Slider
+export default Slider;
