@@ -1,11 +1,11 @@
 import "./Header.css"
 import { IoSearchCircleSharp } from "react-icons/io5";
 import axios from "axios";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 axios.defaults.baseURL = "https://api.openweathermap.org/data/2.5";
 
 function Header() {
-
+    const [openApi, setOpenApi] = useState([])
 
     const inputText = useRef()
 async function getWeather(event) {
@@ -20,7 +20,7 @@ async function getWeather(event) {
                 lang: "en"
             }
         });
-
+        setOpenApi(response.data.articles);
         console.log(response);
     } catch (error) {
         console.log(error.response?.data || error.message);
@@ -29,6 +29,7 @@ async function getWeather(event) {
 
 
     return(
+        
         <header className="header" >
 <h1 className="header-title">Weather dashboard</h1>
 <div className="header-container">
@@ -41,6 +42,7 @@ async function getWeather(event) {
     <button onClick={getWeather} className="header-form-search"><IoSearchCircleSharp className="icon" /></button>
 </form>
  </header>
+
     )
 }
 

@@ -5,9 +5,11 @@
     display: flex;
     column-gap: 46px;
     margin: 40px 0px;
+    flex-wrap: wrap;
 }
 .news-container-card {
     width: 270px;
+    list-style: none;
 }
 .news-btn {
     width: 138px;
@@ -16,4 +18,8 @@
     cursor: pointer;
     border-radius: 10px;
     font-size: 17px;
+}
+.img{
+    width: 270px;
+    height: 208px;
 }

@@ -4,8 +4,13 @@ import { RiDeleteBin5Line } from "react-icons/ri";
 import { RxReload } from "react-icons/rx";
 import "./Cards.css"
 function Cards() {
+
+
+
+
     return (
         <div className="cards" >
+
             <div className="cards-box">
                 <div className="cards-box-place" >
                     <p className="cards-box-place-city">Prague</p>
@@ -32,6 +37,7 @@ function Cards() {
                     <RiDeleteBin5Line className="cards-box-reaction-delete" />
                 </div>
             </div>
+
         </div>
     )
 }
