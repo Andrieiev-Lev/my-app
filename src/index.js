@@ -1,33 +1,14 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import reportWebVitals from './reportWebVitals';
-import Nav from './Components/nav/Nav';
-import Cards from './Components/cards/Cards';
-import News from './Components/news/News';
-import Slider from './Components/slider/Slider';
-import Footer from './Components/footer/Footer';
-import Header from './Components/header/Header';
-import More from './Components/more/More';
-import Chart from './Components/chart/Chart';
-import Forecast from './Components/forecast/Forecast';
 import ImageSlider from './Components/slider/ImageSlider';
+import App from './App';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-   <Nav/>
-   <Header/>
-   <Cards/>
-   <More/>
-   <Forecast/>
-   <Chart/>
-   <News/>
-   <Slider/>
-   <Footer/>
-
-
-
+    <App/>
   </React.StrictMode>
 );
 
