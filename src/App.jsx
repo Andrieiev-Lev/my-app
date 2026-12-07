@@ -29,9 +29,9 @@ const response = await fetch(
                <Nav/>
                <Header onSearch={handleSearch} />
                <Cards data={countryData} />
-               <More/>
-               <Forecast/>
+               <More data={countryData} />
                <Chart data={countryData} />
+               <Forecast data={countryData} />
                <News/>
                <Slider/>
                <Footer/>
