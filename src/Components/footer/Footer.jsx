@@ -5,7 +5,7 @@ import { MdFacebook } from "react-icons/md";
 import { MdOutlineWhatsapp } from "react-icons/md";
 function Footer() {
     return (
-        <footer className="footer" >
+        <footer id="footer" className="footer" >
             <img src={logo} alt="" className="footer-logo" />
             <div className="footer-address">
                 <h3 className="footer-address-title">Address</h3>

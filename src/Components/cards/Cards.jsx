@@ -5,14 +5,14 @@ import { RxReload } from "react-icons/rx";
 import "./Cards.css"
 export default function Cards({ data }) {
     if (!data || data.length === 0) {
-        return <div className="countryError"><p>Введіть країну для відображення інформації</p></div>
+        return <div className="countryError"><p>Введіть місто для відображення інформації</p></div>
 
     }
     console.log(typeof data, data);
     console.log(Array.isArray(data));
 
     return (
-        <div className="cards" >
+        <div id="weather" className="cards" >
             {data.map((item, index) => (
                 <div key={index} className="cards-box">
                     <div className="cards-box-place" >

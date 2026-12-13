@@ -48,14 +48,18 @@
 }
 
 .header-title {
+    display: flex;
     color: white;
+    justify-content: center;
 }
 
 .header-container {
     display: flex;
     column-gap: 52px;
     color: white;
-    margin-left: -140px;
+    margin-left: 40px;
+    padding: 80px 0px;
+
 }
 
 .header-container-description {

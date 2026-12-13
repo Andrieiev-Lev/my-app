@@ -23,7 +23,7 @@ function News() {
 
 
     return (
-        <div className="news" >
+        <div id="news" className="news" >
             <h2>Interacting with our pets</h2>
             <div>
                 {/* <ArticleList myApi={newsApi} /> */}
